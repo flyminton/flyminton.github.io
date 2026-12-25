@@ -100,7 +100,7 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 }
 </style></head>
 <body>
-<header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
+<header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><a class="langbtn" id="rankbtn" href="/bwf/ranking/" style="text-decoration:none">Ranking</a><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
 <main>
 <div class="next" id="next" onclick="openSheet(window.__nx)"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
@@ -125,8 +125,8 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 </div>
 <script src="data.js"></script>
 <script>
-const T={id:{all:"Semua",idn:"Indonesia",next:"Turnamen berikutnya",in_days:"dimulai dalam",days:"hari",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play membuka Match Centre resmi BWF — skor real-time dan jadwal per hari.",tbc:"ID halaman resmi turnamen ini belum terpublikasi / kota & tanggal masih TBC.",foot:"Logo & data: BWF World Tour (resmi) · Kalender 2027 bisa berubah, cek halaman turnamen",st_all:"Semua Status",livert:"Live Score & Order of Play (real-time)",nextw:"Minggu Depan",ongoing:"Sedang Berlangsung",fin:"Selesai",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Jerman",GB:"Inggris",CH:"Swiss",FR:"Prancis",PH:"Filipina",TW:"Taiwan",KR:"Korea",HK:"Hong Kong",SG:"Singapura",VN:"Vietnam",CN:"China",CA:"Kanada",US:"Amerika",JP:"Jepang",FI:"Finlandia",DK:"Denmark",AU:"Australia",MO:"Makau"}},
-en:{all:"All",idn:"Indonesia",next:"Next tournament",in_days:"starts in",days:"days",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play opens the official BWF Match Centre — real-time scores and the daily schedule.",tbc:"The official page ID for this tournament is not published yet / city & dates are TBC.",foot:"Logos & data: BWF World Tour (official) · 2027 calendar may change, check the tournament page",st_all:"Any Status",livert:"Live Score & Order of Play (real-time)",nextw:"Next Week",ongoing:"On Going",fin:"Finished",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Germany",GB:"England",CH:"Switzerland",FR:"France",PH:"Philippines",TW:"Taiwan",KR:"South Korea",HK:"Hong Kong",SG:"Singapore",VN:"Vietnam",CN:"China",CA:"Canada",US:"USA",JP:"Japan",FI:"Finland",DK:"Denmark",AU:"Australia",MO:"Macau"}}};
+const T={id:{all:"Semua",idn:"Indonesia",next:"Turnamen berikutnya",in_days:"dimulai dalam",days:"hari",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play membuka Match Centre resmi BWF — skor real-time dan jadwal per hari.",tbc:"ID halaman resmi turnamen ini belum terpublikasi / kota & tanggal masih TBC.",foot:"Logo & data: BWF World Tour (resmi) · Kalender 2027 bisa berubah, cek halaman turnamen",st_all:"Semua Status",livert:"Live Score & Order of Play (real-time)",rank:"Ranking",nextw:"Minggu Depan",ongoing:"Sedang Berlangsung",fin:"Selesai",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Jerman",GB:"Inggris",CH:"Swiss",FR:"Prancis",PH:"Filipina",TW:"Taiwan",KR:"Korea",HK:"Hong Kong",SG:"Singapura",VN:"Vietnam",CN:"China",CA:"Kanada",US:"Amerika",JP:"Jepang",FI:"Finlandia",DK:"Denmark",AU:"Australia",MO:"Makau"}},
+en:{all:"All",idn:"Indonesia",next:"Next tournament",in_days:"starts in",days:"days",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play opens the official BWF Match Centre — real-time scores and the daily schedule.",tbc:"The official page ID for this tournament is not published yet / city & dates are TBC.",foot:"Logos & data: BWF World Tour (official) · 2027 calendar may change, check the tournament page",st_all:"Any Status",livert:"Live Score & Order of Play (real-time)",rank:"Ranking",nextw:"Next Week",ongoing:"On Going",fin:"Finished",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Germany",GB:"England",CH:"Switzerland",FR:"France",PH:"Philippines",TW:"Taiwan",KR:"South Korea",HK:"Hong Kong",SG:"Singapore",VN:"Vietnam",CN:"China",CA:"Canada",US:"USA",JP:"Japan",FI:"Finland",DK:"Denmark",AU:"Australia",MO:"Macau"}}};
 const LOCALP=new Set(["5944","5945","5947","5957","5958","5959","5961","5962","5963","5964","5965","5966","5967","5968","5969","5970","5973","5976","5977","5979","5980","5983","5984","5985","5986","5987","5988","5993"]);
 const levels=[...new Set(TOURNAMENTS.map(t=>t.k))];
 let lang=localStorage.getItem("lang")||"id", f="all", st="all";
@@ -145,6 +145,7 @@ function daysTo(t){const d=new Date(t.d+" 2027T00:00:00+08:00");return Math.ceil
 function isLive(t){const d=new Date(t.d+" 2027T00:00:00+08:00"),e=new Date(d);e.setDate(e.getDate()+6);const n=new Date();return n>=d&&n<=e}
 function applyLang(){
  document.getElementById("lang").textContent=lang==="id"?"EN":"ID";
+ document.getElementById("rankbtn").textContent=tt("rank");
  document.getElementById("foot").textContent=tt("foot");
  const sorted=[...TOURNAMENTS].sort((a,b)=>new Date(a.d)-new Date(b.d));
  const nx=sorted.find(t=>daysTo(t)>=0)||sorted[0];
