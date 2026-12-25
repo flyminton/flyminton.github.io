@@ -25,17 +25,35 @@ h2.sec{font-size:.95rem;margin:6px 0 10px;color:#fff;font-weight:700}
 .foot{margin-top:26px;font-size:.75rem;color:#b3b3b3;border-top:1px solid #242424;padding-top:12px}
 </style></head><body><div class="wrap">
 <a class="back" href="/bwf/">← Kembali ke jadwal</a>
-<div class="ptabs"><button class="ptab on" onclick="sw('ms',this)">MS <small>(0)</small></button><button class="ptab" onclick="sw('ws',this)">WS <small>(0)</small></button><button class="ptab" onclick="sw('md',this)">MD <small>(0)</small></button><button class="ptab" onclick="sw('wd',this)">WD <small>(0)</small></button><button class="ptab" onclick="sw('xd',this)">XD <small>(0)</small></button></div>
+<div class="dd" id="pdd" style="position:relative">
+<button class="dd-btn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="pcur"></span><span class="arw">▼</span></button>
+<div class="dd-menu" id="pmenu"></div>
+</div>
 <script>
-function sw(id, btn){
- document.querySelectorAll(".ptab").forEach(b=>b.classList.remove("on")); btn.classList.add("on");
- document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id);
+const LBL={"MS":"MS Tunggal Putra","WS":"WS Tunggal Putri","MD":"MD Ganda Putra","WD":"WD Ganda Putri","XD":"XD Ganda Campuran"};
+function buildP(){
+ const menu=document.getElementById("pmenu"); menu.innerHTML="";
+ for(const d of ["MS","WS","MD","WD","XD"]){
+  const it=document.createElement("div");
+  it.className="dd-item"; it.dataset.d=d;
+  it.innerHTML=d+" "+LBL[d]+'<span class="radio"></span>';
+  it.onclick=()=>{sw(d);document.getElementById("pdd").classList.remove("open");document.getElementById("pcur").textContent=d+" "+LBL[d];buildP();};
+  menu.appendChild(it);
+ }
 }
+function sw(id){
+ document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id);
+ document.querySelectorAll(".dd-item").forEach(i=>i.classList.toggle("on", i.dataset.d===id));
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
+buildP();
+sw("MS");
+document.getElementById("pcur").textContent="MS "+LBL.MS;
 </script>
 <div id="sec-ms" class="secwrap" ><h2 class="sec">Tunggal Putra — Main Draw (0)</h2><div class="empty">Entries untuk turnamen ini belum dipublikasikan BWF — muncul otomatis di sini saat tersedia (biasanya 2–4 minggu sebelum event).</div></div>
 <div id="sec-ws" class="secwrap" hidden><h2 class="sec">Tunggal Putri — Main Draw (0)</h2><div class="empty">Entries untuk turnamen ini belum dipublikasikan BWF — muncul otomatis di sini saat tersedia (biasanya 2–4 minggu sebelum event).</div></div>
 <div id="sec-md" class="secwrap" hidden><h2 class="sec">Ganda Putra — Main Draw (0)</h2><div class="empty">Entries untuk turnamen ini belum dipublikasikan BWF — muncul otomatis di sini saat tersedia (biasanya 2–4 minggu sebelum event).</div></div>
 <div id="sec-wd" class="secwrap" hidden><h2 class="sec">Ganda Putri — Main Draw (0)</h2><div class="empty">Entries untuk turnamen ini belum dipublikasikan BWF — muncul otomatis di sini saat tersedia (biasanya 2–4 minggu sebelum event).</div></div>
 <div id="sec-xd" class="secwrap" hidden><h2 class="sec">Ganda Campuran — Main Draw (0)</h2><div class="empty">Entries untuk turnamen ini belum dipublikasikan BWF — muncul otomatis di sini saat tersedia (biasanya 2–4 minggu sebelum event).</div></div>
-<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 20:57 WIB</div>
+<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:06 WIB</div>
 </div></body></html>
