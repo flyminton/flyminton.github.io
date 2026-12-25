@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BWF World Tour 2027 — Jadwal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#181818;--card2:#1f1f1f;--txt:#ffffff;--sil:#b3b3b3;--green:#1ed760;--grbd:#1db954}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:var(--txt);text-decoration:none}
+header{position:sticky;top:0;background:#121212ee;backdrop-filter:blur(10px);z-index:50}
+.nav{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
+.logo{font-size:16px;font-weight:700;color:var(--green)}
+.nav span{font-size:14px;color:var(--sil)}
+.langbtn{margin-left:auto;background:var(--card2);color:#fff;border:1px solid #4d4d4d;border-radius:9999px;padding:6px 16px;font:700 12px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer}
+.langbtn:hover{border-color:#fff}
+main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+/* next card */
+.next{background:linear-gradient(135deg,#1f1f1f,#181818);border-radius:8px;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:rgba(0,0,0,.3) 0 8px 8px}
+.next img{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff;padding:6px}
+.next .lbl{font:700 10px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}
+.next .nn{font-size:20px;font-weight:700;margin:2px 0}
+.next .nd{font-size:13px;color:var(--sil)}
+.cd{margin-left:auto;text-align:right}
+.cd b{display:block;font-size:36px;font-weight:700;color:var(--green);line-height:1}
+.cd small{font-size:11px;color:var(--sil);text-transform:uppercase;letter-spacing:1.4px;font-weight:700}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 20px}
+.filters button{background:var(--card2);color:var(--sil);border:1px solid #4d4d4d;border-radius:9999px;padding:7px 16px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
+.filters button:hover{color:#fff;border-color:#7c7c7c}
+.filters button.on{background:var(--green);border-color:var(--green);color:#000}
+/* grid kartu ala album */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.tcard{background:var(--card);border-radius:8px;padding:16px;cursor:pointer;transition:background .2s;position:relative}
+.tcard:hover{background:var(--card2)}
+.tcard img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff;padding:16px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
+.tcard .fl{width:100%;aspect-ratio:1;border-radius:6px;background:#242424;display:flex;align-items:center;justify-content:center;font-size:56px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
+.tn{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm{font-size:12px;color:var(--sil);margin-top:2px}
+.trow2{display:flex;align-items:center;gap:6px;margin-top:8px}
+.lv{background:#242424;color:var(--sil);border-radius:2px;padding:2px 8px;font:600 10.5px 'DM Sans',sans-serif;white-space:nowrap}
+.lv.live{background:#0000;color:var(--green)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
+.play{position:absolute;right:16px;top:96px;width:44px;height:44px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(6px);transition:.2s;box-shadow:rgba(0,0,0,.5) 0 8px 24px}
+.tcard:hover .play{opacity:1;transform:none}
+.play svg{width:18px;height:18px;fill:#000}
+footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 auto;font-size:12px;color:var(--sil)}
+/* sheet */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+#ov.show{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:16px 16px 0 0;max-width:560px;margin:0 auto;padding:24px 24px 32px;transform:translateY(105%);transition:.25s;z-index:100;box-shadow:rgba(0,0,0,.5) 0 8px 24px}
+#sheet.show{transform:none}
+.shdr{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px;min-width:0}
+.shdr img{width:76px;height:76px;object-fit:contain;border-radius:8px;background:#fff;padding:8px;flex-shrink:0;box-shadow:rgba(0,0,0,.5) 0 8px 24px}
+@media(max-width:600px){.shdr img{width:56px;height:56px;padding:6px}.shdr h3{font-size:18px}#sheet{padding:18px 16px 26px}.slinks a{padding:12px 14px;font-size:12px}}
+.shdr h3{margin:6px 0 4px;font-size:22px;font-weight:700}
+.shdr .sm{font-size:13px;color:var(--sil)}
+.slinks{display:flex;flex-direction:column;gap:10px}
+.slinks a{display:block;background:var(--green);color:#000;border-radius:500px;padding:13px 16px;font:700 13px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;text-align:center}
+.slinks a:hover{transform:scale(1.02)}
+.slinks a.sec{background:var(--card2);color:#fff;border:1px solid #4d4d4d}
+.note{margin-top:14px;font-size:12px;color:var(--sil);line-height:1.5}
+.x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid #4d4d4d;color:var(--sil);font-size:14px;cursor:pointer}
+@media(min-width:1280px){
+ .next{padding:28px 32px}.next img{width:76px;height:76px}.next .nn{font-size:24px}
+ .cd b{font-size:44px}
+ .tgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+}
+@media(max-width:900px){
+ main{padding:24px 20px 48px}
+ .tgrid{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+@media(max-width:600px){
+ main{padding:20px 16px 40px}
+ .next{padding:16px;gap:14px}.next img{width:52px;height:52px}
+ .next .nn{font-size:16px}.next .nd{font-size:12px}
+ .cd{width:100%;text-align:left;display:flex;align-items:baseline;gap:8px}
+ .cd b{font-size:28px}.cd small{font-size:10px}
+ .tgrid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .tcard{padding:12px;border-radius:10px}
+ .tcard img{padding:10px;border-radius:6px}
+ .tcard .fl{font-size:34px}
+ .tn{font-size:14px}.tm{font-size:11px}
+ .lv{font-size:9.5px;padding:2px 6px}
+ .play{display:none}
+ .filters button{padding:8px 14px;font-size:12px;height:36px}
+ .trow2{gap:4px}
+}
+@media(max-width:380px){
+ .tgrid{grid-template-columns:1fr 1fr;gap:8px}
+ .tcard img{padding:6px}
+ .next .nn{font-size:15px}
+}
+</style></head>
+<body>
+<header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
+<main>
+<div class="next" id="next"></div>
+<div class="filters" id="filters"></div>
+<div class="tgrid" id="list"></div>
+</main>
+<footer id="foot"></footer>
+<div id="ov" onclick="closeSheet()"></div>
+<div id="sheet">
+<button class="x" onclick="closeSheet()">✕</button>
+<div class="shdr" id="shdr"></div>
+<div class="slinks" id="slinks"></div>
+<div class="note" id="snote"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const T={id:{all:"Semua",idn:"Indonesia",next:"Turnamen berikutnya",in_days:"dimulai dalam",days:"hari",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",note:"Live Score & Order of Play membuka Match Centre resmi BWF — skor real-time dan jadwal per hari.",tbc:"ID halaman resmi turnamen ini belum terpublikasi / kota & tanggal masih TBC.",foot:"Logo & data: BWF World Tour (resmi) · Kalender 2027 bisa berubah, cek halaman turnamen",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Jerman",GB:"Inggris",CH:"Swiss",FR:"Prancis",PH:"Filipina",TW:"Taiwan",KR:"Korea",HK:"Hong Kong",SG:"Singapura",VN:"Vietnam",CN:"China",CA:"Kanada",US:"Amerika",JP:"Jepang",FI:"Finlandia",DK:"Denmark",AU:"Australia",MO:"Makau"}},
+en:{all:"All",idn:"Indonesia",next:"Next tournament",in_days:"starts in",days:"days",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",note:"Live Score & Order of Play opens the official BWF Match Centre — real-time scores and the daily schedule.",tbc:"The official page ID for this tournament is not published yet / city & dates are TBC.",foot:"Logos & data: BWF World Tour (official) · 2027 calendar may change, check the tournament page",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Germany",GB:"England",CH:"Switzerland",FR:"France",PH:"Philippines",TW:"Taiwan",KR:"South Korea",HK:"Hong Kong",SG:"Singapore",VN:"Vietnam",CN:"China",CA:"Canada",US:"USA",JP:"Japan",FI:"Finland",DK:"Denmark",AU:"Australia",MO:"Macau"}}};
+const LOCALP=new Set(["5944","5945","5947","5957","5958","5959","5961","5962","5963","5964","5965","5966","5967","5968","5969","5970","5973","5976","5977","5979","5980","5983","5984","5985","5986","5987","5988","5993"]);
+const levels=[...new Set(TOURNAMENTS.map(t=>t.k))];
+let lang=localStorage.getItem("lang")||"id", f="all";
+const tt=k=>T[lang][k];
+const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function flagE(c){const f={ID:"🇮🇩",MY:"🇲🇾",IN:"🇮🇳",TH:"🇹🇭",DE:"🇩🇪",GB:"🇬🇧",CH:"🇨🇭",FR:"🇫🇷",PH:"🇵🇭",TW:"🇹🇼",KR:"🇰🇷",HK:"🇭🇰",SG:"🇸🇬",VN:"🇻🇳",CN:"🇨🇳",CA:"🇨🇦",US:"🇺🇸",JP:"🇯🇵",FI:"🇫🇮",DK:"🇩🇰",AU:"🇦🇺",MO:"🇲🇴"};return f[c]||"🏸"}
+function media(t,cls){return t.logo?`<img class="${cls||""}" src="${t.logo}" onerror="this.outerHTML='<div class=\\'fl\\'>${flagE(t.c)}</div>'">`:`<div class="fl">${flagE(t.c)}</div>`}
+function daysTo(t){const d=new Date(t.d+" 2027T00:00:00+08:00");return Math.ceil((d-new Date())/864e5)}
+function isLive(t){const d=new Date(t.d+" 2027T00:00:00+08:00"),e=new Date(d);e.setDate(e.getDate()+6);const n=new Date();return n>=d&&n<=e}
+function applyLang(){
+ document.getElementById("lang").textContent=lang==="id"?"EN":"ID";
+ document.getElementById("foot").textContent=tt("foot");
+ const sorted=[...TOURNAMENTS].sort((a,b)=>new Date(a.d)-new Date(b.d));
+ const nx=sorted.find(t=>daysTo(t)>=0)||sorted[0];
+ const dd=daysTo(nx);
+ document.getElementById("next").innerHTML=`${media(nx)}<div><div class="lbl">${tt("next")}</div><div class="nn">${esc(nx.n)}</div><div class="nd">${nx.d} 2027 · ${nx.city}${nx.c?" · "+T[lang].names[nx.c]:""}</div></div><div class="cd"><b>${dd>0?dd:"●"}</b><small>${dd>0?tt("in_days")+" "+dd+" "+tt("days"):""}</small></div>`;
+ const keys=["all","idn",...levels];
+ document.getElementById("filters").innerHTML=keys.map(k=>`<button class="${k===f?"on":""}" onclick="f='${k}';render()">${k==="all"?tt("all"):k==="idn"?tt("idn"):k}</button>`).join("");
+ render();
+}
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+function render(){
+ const rows=TOURNAMENTS.filter(t=>f==="all"||(f==="idn"?t.c==="ID":t.k===f)).sort((a,b)=>new Date(a.d)-new Date(b.d));
+ document.getElementById("list").innerHTML=rows.map(t=>{
+  const lv=isLive(t);
+  return `<div class="tcard" onclick="openSheet(${TOURNAMENTS.indexOf(t)})">
+  <div style="position:relative">${media(t)}<span class="play">${PLAY}</span></div>
+  <div class="tn">${esc(t.n)}</div><div class="tm">${t.d} 2027 · ${t.city}</div>
+  <div class="trow2"><span class="lv${lv?" live":""}">${lv?'<span class="dot"></span> ':""}${lv?tt("live"):t.k}</span><span class="lv">${t.c?flagE(t.c)+" "+T[lang].names[t.c]:""}</span></div></div>`}).join("");
+}
+function openSheet(i){
+ const t=TOURNAMENTS[i];
+ document.getElementById("shdr").innerHTML=`${media(t)}<div><span class="lv">${t.k}</span><h3>${esc(t.n)}</h3><div class="sm">${t.d} 2027 · ${t.city}${t.c?" · "+T[lang].names[t.c]:""}</div></div>`;
+ document.getElementById("slinks").innerHTML=t.ev?`
+  <a href="https://match-centre.bwfbadminton.com/${t.ev}" target="_blank" rel="noopener">${tt("liveb")}</a>
+  ${LOCALP.has(String(t.ev))?`<a class="sec" href="/bwf/t/${t.ev}/players/">${tt("pl")}</a>`:""}`
+ :`<a class="sec" href="https://bwfworldtour.bwfbadminton.com/tournament/${t.slug||""}/" target="_blank" rel="noopener">${t.k}</a>`;
+ document.getElementById("snote").textContent=t.ev?tt("note"):tt("tbc");
+ document.getElementById("ov").classList.add("show");
+ document.getElementById("sheet").classList.add("show");
+}
+function closeSheet(){document.getElementById("ov").classList.remove("show");document.getElementById("sheet").classList.remove("show")}
+function tog(){lang=lang==="id"?"en":"id";localStorage.setItem("lang",lang);applyLang()}
+applyLang();
+</script>
+</body></html>
