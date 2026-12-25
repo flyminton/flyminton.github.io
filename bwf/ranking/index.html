@@ -74,10 +74,11 @@ function buildR(){
  }
 }
 function ccTxt(cc){const c=CC[cc];return c?c[0]+" "+c[1]:cc}
+function ccName(cc){const c=CC[cc];return c?c[1]:cc}
 function render(){
  const rows=D.data[cur]||[];
  document.getElementById("rcontent").innerHTML='<table><tr><th>#</th><th style="width:26px"></th><th>Pemain</th><th style="text-align:right">Poin</th></tr>'+
-  rows.map(r=>'<tr class="prow2" onclick="openDet(\''+r.players.map(p=>p.pid||"").join(",")+'\',\''+cur+'\')"><td class="rank">'+r.rank+'</td><td class="flag">'+r.players.map(p=>(CC[p.cc]||[""])[0]).join("")+'</td><td>'+r.players.map(p=>p.name+' <span class="cc">'+ccTxt(p.cc)+'</span>').join(' / ')+'</td><td class="pts">'+r.points+'</td></tr>').join("")+'</table>';
+  rows.map(r=>'<tr class="prow2" onclick="openDet(\''+r.players.map(p=>p.pid||"").join(",")+'\',\''+cur+'\')"><td class="rank">'+r.rank+'</td><td class="flag">'+r.players.map(p=>(CC[p.cc]||[""])[0]).join("")+'</td><td>'+r.players.map(p=>p.name).join(' / ')+' <span class="cc">'+ccName(r.players[0].cc)+'</span>'+'</td><td class="pts">'+r.points+'</td></tr>').join("")+'</table>';
 }
 async function openDet(pids, cat){
  const pid=(pids||"").split(",").filter(x=>x)[0];
