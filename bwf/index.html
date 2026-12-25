@@ -103,9 +103,15 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 <header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
 <main>
 <div class="next" id="next"></div>
-<div class="dd" id="fdd">
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+<div class="dd" id="fdd" style="margin:0">
 <button class="dd-btn" id="fbtn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="fcur">Semua</span><span class="arw">▼</span></button>
 <div class="dd-menu" id="filters"></div>
+</div>
+<div class="dd" id="sdd" style="margin:0">
+<button class="dd-btn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="scur"></span><span class="arw">▼</span></button>
+<div class="dd-menu" id="smenu"></div>
+</div>
 </div>
 <div class="tgrid" id="list"></div>
 </main>
@@ -119,11 +125,18 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 </div>
 <script src="data.js"></script>
 <script>
-const T={id:{all:"Semua",idn:"Indonesia",next:"Turnamen berikutnya",in_days:"dimulai dalam",days:"hari",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play membuka Match Centre resmi BWF — skor real-time dan jadwal per hari.",tbc:"ID halaman resmi turnamen ini belum terpublikasi / kota & tanggal masih TBC.",foot:"Logo & data: BWF World Tour (resmi) · Kalender 2027 bisa berubah, cek halaman turnamen",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Jerman",GB:"Inggris",CH:"Swiss",FR:"Prancis",PH:"Filipina",TW:"Taiwan",KR:"Korea",HK:"Hong Kong",SG:"Singapura",VN:"Vietnam",CN:"China",CA:"Kanada",US:"Amerika",JP:"Jepang",FI:"Finlandia",DK:"Denmark",AU:"Australia",MO:"Makau"}},
-en:{all:"All",idn:"Indonesia",next:"Next tournament",in_days:"starts in",days:"days",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play opens the official BWF Match Centre — real-time scores and the daily schedule.",tbc:"The official page ID for this tournament is not published yet / city & dates are TBC.",foot:"Logos & data: BWF World Tour (official) · 2027 calendar may change, check the tournament page",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Germany",GB:"England",CH:"Switzerland",FR:"France",PH:"Philippines",TW:"Taiwan",KR:"South Korea",HK:"Hong Kong",SG:"Singapore",VN:"Vietnam",CN:"China",CA:"Canada",US:"USA",JP:"Japan",FI:"Finland",DK:"Denmark",AU:"Australia",MO:"Macau"}}};
+const T={id:{all:"Semua",idn:"Indonesia",next:"Turnamen berikutnya",in_days:"dimulai dalam",days:"hari",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play membuka Match Centre resmi BWF — skor real-time dan jadwal per hari.",tbc:"ID halaman resmi turnamen ini belum terpublikasi / kota & tanggal masih TBC.",foot:"Logo & data: BWF World Tour (resmi) · Kalender 2027 bisa berubah, cek halaman turnamen",st_all:"Semua Status",nextw:"Minggu Depan",ongoing:"Sedang Berlangsung",fin:"Selesai",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Jerman",GB:"Inggris",CH:"Swiss",FR:"Prancis",PH:"Filipina",TW:"Taiwan",KR:"Korea",HK:"Hong Kong",SG:"Singapura",VN:"Vietnam",CN:"China",CA:"Kanada",US:"Amerika",JP:"Jepang",FI:"Finlandia",DK:"Denmark",AU:"Australia",MO:"Makau"}},
+en:{all:"All",idn:"Indonesia",next:"Next tournament",in_days:"starts in",days:"days",live:"Live",liveb:"Live Score & Order of Play",pl:"Players & Entries",drw:"Draws & Bracket",note:"Live Score & Order of Play opens the official BWF Match Centre — real-time scores and the daily schedule.",tbc:"The official page ID for this tournament is not published yet / city & dates are TBC.",foot:"Logos & data: BWF World Tour (official) · 2027 calendar may change, check the tournament page",st_all:"Any Status",nextw:"Next Week",ongoing:"On Going",fin:"Finished",names:{MY:"Malaysia",IN:"India",ID:"Indonesia",TH:"Thailand",DE:"Germany",GB:"England",CH:"Switzerland",FR:"France",PH:"Philippines",TW:"Taiwan",KR:"South Korea",HK:"Hong Kong",SG:"Singapore",VN:"Vietnam",CN:"China",CA:"Canada",US:"USA",JP:"Japan",FI:"Finland",DK:"Denmark",AU:"Australia",MO:"Macau"}}};
 const LOCALP=new Set(["5944","5945","5947","5957","5958","5959","5961","5962","5963","5964","5965","5966","5967","5968","5969","5970","5973","5976","5977","5979","5980","5983","5984","5985","5986","5987","5988","5993"]);
 const levels=[...new Set(TOURNAMENTS.map(t=>t.k))];
-let lang=localStorage.getItem("lang")||"id", f="all";
+let lang=localStorage.getItem("lang")||"id", f="all", st="all";
+const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11,Mei:4,Agu:7,Okt:9,Des:11};
+function tdates(t){const p=t.d.split("–");const mo=s=>{const m=s.trim().match(/([A-Za-z]{3})/);return m?MONTHS[m[1]]:null};
+ const a=p[0].trim().match(/(\d+)/), m1=mo(p[0])!==null?mo(p[0]):mo(p[1])!==null?mo(p[1]):0;
+ let d2=p.length>1?p[1].trim():p[0].trim(); const b=d2.match(/(\d+)/), m2=mo(d2)!==null?mo(d2):m1;
+ const s=new Date(2027,m1,+a[1]); const e=new Date(2027,m2,+b[1],23,59,59); return {s,e}}
+function tstatus(t){const n=new Date();const {s,e}=tdates(t);
+ if(n<s){return (s-n)<=7*864e5?"nextw":"up"} if(n<=e)return "ongoing"; return "fin"}
 const tt=k=>T[lang][k];
 const esc=s=>(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
 function flagE(c){const f={ID:"🇮🇩",MY:"🇲🇾",IN:"🇮🇳",TH:"🇹🇭",DE:"🇩🇪",GB:"🇬🇧",CH:"🇨🇭",FR:"🇫🇷",PH:"🇵🇭",TW:"🇹🇼",KR:"🇰🇷",HK:"🇭🇰",SG:"🇸🇬",VN:"🇻🇳",CN:"🇨🇳",CA:"🇨🇦",US:"🇺🇸",JP:"🇯🇵",FI:"🇫🇮",DK:"🇩🇰",AU:"🇦🇺",MO:"🇲🇴"};return f[c]||"🏸"}
@@ -140,13 +153,20 @@ function applyLang(){
  const keys=["all","idn",...levels];
  document.getElementById("filters").innerHTML=keys.map(k=>`<div class="dd-item${k===f?" on":""}" onclick="pickF('${k}')">${k==="all"?tt("all"):k==="idn"?tt("idn"):k}<span class="radio"></span></div>`).join("");
  document.getElementById("fcur").textContent=f==="all"?tt("all"):f==="idn"?tt("idn"):f;
+ buildS();
  render();
 }
 const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 function pickF(k){f=k;document.getElementById("fdd").classList.remove("open");applyLang()}
+function pickS(k){st=k;applyLang()}
+function buildS(){
+ const opts=[["all",tt("st_all")],["nextw",tt("nextw")],["ongoing",tt("ongoing")],["fin",tt("fin")]];
+ document.getElementById("smenu").innerHTML=opts.map(([k,l])=>`<div class="dd-item${k===st?" on":""}" onclick="pickS('${k}')">${l}<span class="radio"></span></div>`).join("");
+ document.getElementById("scur").textContent=opts.find(o=>o[0]===st)[1];
+}
 document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(d=>d.classList.remove("open"))});
 function render(){
- const rows=TOURNAMENTS.filter(t=>f==="all"||(f==="idn"?t.c==="ID":t.k===f)).sort((a,b)=>new Date(a.d)-new Date(b.d));
+ const rows=TOURNAMENTS.filter(t=>(f==="all"||(f==="idn"?t.c==="ID":t.k===f))&&(st==="all"||tstatus(t)===st)).sort((a,b)=>new Date(a.d)-new Date(b.d));
  document.getElementById("list").innerHTML=rows.map(t=>{
   const lv=isLive(t);
   return `<div class="tcard" onclick="openSheet(${TOURNAMENTS.indexOf(t)})">
