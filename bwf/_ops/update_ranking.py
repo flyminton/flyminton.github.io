@@ -15,7 +15,7 @@ CATNAME = {"Men's Singles": "MS", "Women's Singles": "WS", "Men's Doubles": "MD"
 # ISO3 -> [bendera, nama negara]
 COUNTRY = {
  "DEN": ["🇩🇰","Denmark"],"THA": ["🇹🇭","Thailand"],"CAN": ["🇨🇦","Kanada"],"FRA": ["🇫🇷","Prancis"],
- "TPE": ["🇹🇼","Taiwan"],"INA": ["🇮🇩","Indonesia"],"IND": ["🇮🇳","India"],"JPN": ["🇯🇵","Jepang"],
+ "TPE": ["🇹🇼","Chinese Taipei"],"INA": ["🇮🇩","Indonesia"],"IND": ["🇮🇳","India"],"JPN": ["🇯🇵","Jepang"],
  "CHN": ["🇨🇳","China"],"KOR": ["🇰🇷","Korea"],"MAS": ["🇲🇾","Malaysia"],"SGP": ["🇸🇬","Singapura"],
  "HKG": ["🇭🇰","Hong Kong"],"ENG": ["🏴󠁧󠁢󠁥󠁮󠁧󠁿","Inggris"],"GER": ["🇩🇪","Jerman"],"USA": ["🇺🇸","Amerika"],
  "ESP": ["🇪🇸","Spanyol"],"TUR": ["🇹🇷","Turki"],"SCO": ["🏴󠁧󠁢󠁳󠁣󠁴󠁿","Skotlandia"],"ISR": ["🇮🇱","Israel"],
