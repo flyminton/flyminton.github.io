@@ -35,27 +35,7 @@ h2.sec{font-size:.95rem;margin:6px 0 10px;color:#fff;font-weight:700}
 <button class="dd-btn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="pcur"></span><span class="arw">▼</span></button>
 <div class="dd-menu" id="pmenu"></div>
 </div>
-<script>
-const LBL={"MS":"Tunggal Putra","WS":"Tunggal Putri","MD":"Ganda Putra","WD":"Ganda Putri","XD":"Ganda Campuran"};
-function buildP(){
- const menu=document.getElementById("pmenu"); menu.innerHTML="";
- for(const d of ["MS","WS","MD","WD","XD"]){
-  const it=document.createElement("div");
-  it.className="dd-item"; it.dataset.d=d;
-  it.innerHTML=d+" "+LBL[d]+'<span class="radio"></span>';
-  it.onclick=()=>{sw(d);document.getElementById("pdd").classList.remove("open");document.getElementById("pcur").textContent=d+" "+LBL[d];buildP();};
-  menu.appendChild(it);
- }
-}
-function sw(id){
- document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id);
- document.querySelectorAll(".dd-item").forEach(i=>i.classList.toggle("on", i.dataset.d===id));
-}
-document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
-buildP();
-sw("MS");
-document.getElementById("pcur").textContent="MS "+LBL.MS;
-</script>
+
 <div id="sec-ms" class="secwrap" ><h2 class="sec">Tunggal Putra — Main Draw (32)</h2><div class="prow"><div class="prank">1</div>
 <div class="pmain"><img class="pflag" src="https://img.bwfbadminton.com/image/upload/t_flags_small/v2/assets/flag-circle-svg-custom/DEN.png" alt="DEN"><div class="pnm">Anders Antonsen</div></div>
 <div class="pctry">DEN</div>
@@ -874,5 +854,26 @@ document.getElementById("pcur").textContent="MS "+LBL.MS;
 <div class="pmain"><img class="pflag" src="https://img.bwfbadminton.com/image/upload/t_flags_small/v2/assets/flag-circle-svg-custom/IND.png" alt="IND"><div class="pnm">Aaryan Sapiah / Amrutha Pramuthesh</div></div>
 <div class="pctry">IND</div>
 <div class="pnum"><div><b>6220</b><small>points</small></div></div></div></div>
-<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:10 WIB</div>
+<script>
+const LBL={"MS":"Tunggal Putra","WS":"Tunggal Putri","MD":"Ganda Putra","WD":"Ganda Putri","XD":"Ganda Campuran"};
+function buildP(){
+ const menu=document.getElementById("pmenu"); menu.innerHTML="";
+ for(const d of ["MS","WS","MD","WD","XD"]){
+  const it=document.createElement("div");
+  it.className="dd-item"; it.dataset.d=d;
+  it.innerHTML=d+" "+LBL[d]+'<span class="radio"></span>';
+  it.onclick=()=>{sw(d);document.getElementById("pdd").classList.remove("open");document.getElementById("pcur").textContent=d+" "+LBL[d];buildP();};
+  menu.appendChild(it);
+ }
+}
+function sw(id){
+ document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id);
+ document.querySelectorAll(".dd-item").forEach(i=>i.classList.toggle("on", i.dataset.d===id));
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
+buildP();
+sw("MS");
+document.getElementById("pcur").textContent="MS "+LBL.MS;
+</script>
+<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:24 WIB</div>
 </div></body></html>
