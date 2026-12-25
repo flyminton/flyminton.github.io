@@ -25,10 +25,17 @@ main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
 .cd b{display:block;font-size:36px;font-weight:700;color:var(--green);line-height:1}
 .cd small{font-size:11px;color:var(--sil);text-transform:uppercase;letter-spacing:1.4px;font-weight:700}
 /* filters */
-.filters{display:flex;flex-wrap:wrap;gap:2px;margin:32px 0 20px;background:var(--card2);border:1px solid #4d4d4d;border-radius:9999px;padding:4px;width:fit-content;max-width:100%}
-.filters button{background:transparent;color:var(--sil);border:none;border-radius:9999px;padding:7px 16px;font:700 12px 'DM Sans',sans-serif;cursor:pointer}
-.filters button:hover{color:#fff}
-.filters button.on{background:var(--green);color:#000}
+.dd{position:relative;margin:28px 0 20px;width:fit-content;max-width:100%}
+.dd-btn{display:flex;align-items:center;gap:12px;background:var(--card2);color:#fff;border:1px solid #4d4d4d;border-radius:10px;padding:11px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;min-width:180px;justify-content:space-between}
+.dd-btn .arw{color:var(--sil);font-size:11px}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;background:#26262b;border:1px solid #4d4d4d;border-radius:12px;min-width:260px;display:none;z-index:40;box-shadow:rgba(0,0,0,.5) 0 8px 24px;overflow:hidden}
+.dd.open .dd-menu{display:block}
+.dd-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 18px;font:500 15px 'DM Sans',sans-serif;color:#fff;cursor:pointer;border-top:1px solid #3a3a3e}
+.dd-item:first-child{border-top:none}
+.dd-item:hover{background:#2f2f34}
+.dd-item .radio{width:18px;height:18px;border:2px solid #b3b3b3;border-radius:50%;flex-shrink:0}
+.dd-item.on{color:var(--green)}
+.dd-item.on .radio{border-color:var(--green);background:radial-gradient(circle,#1ed760 38%,transparent 44%)}
 /* grid kartu ala album */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .tcard{background:var(--card);border-radius:8px;padding:16px;cursor:pointer;transition:background .2s;position:relative}
@@ -96,7 +103,10 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 <header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
 <main>
 <div class="next" id="next"></div>
-<div class="filters" id="filters"></div>
+<div class="dd" id="fdd">
+<button class="dd-btn" id="fbtn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="fcur">Semua</span><span class="arw">▼</span></button>
+<div class="dd-menu" id="filters"></div>
+</div>
 <div class="tgrid" id="list"></div>
 </main>
 <footer id="foot"></footer>
@@ -128,10 +138,13 @@ function applyLang(){
  const dd=daysTo(nx);
  document.getElementById("next").innerHTML=`${media(nx)}<div><div class="lbl">${tt("next")}</div><div class="nn">${esc(nx.n)}</div><div class="nd">${nx.d} 2027 · ${nx.city}${nx.c?" · "+T[lang].names[nx.c]:""}</div></div><div class="cd"><b>${dd>0?dd:"●"}</b><small>${dd>0?tt("in_days")+" "+dd+" "+tt("days"):""}</small></div>`;
  const keys=["all","idn",...levels];
- document.getElementById("filters").innerHTML=keys.map(k=>`<button class="${k===f?"on":""}" onclick="f='${k}';render()">${k==="all"?tt("all"):k==="idn"?tt("idn"):k}</button>`).join("");
+ document.getElementById("filters").innerHTML=keys.map(k=>`<div class="dd-item${k===f?" on":""}" onclick="pickF('${k}')">${k==="all"?tt("all"):k==="idn"?tt("idn"):k}<span class="radio"></span></div>`).join("");
+ document.getElementById("fcur").textContent=f==="all"?tt("all"):f==="idn"?tt("idn"):f;
  render();
 }
 const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+function pickF(k){f=k;document.getElementById("fdd").classList.remove("open");applyLang()}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(d=>d.classList.remove("open"))});
 function render(){
  const rows=TOURNAMENTS.filter(t=>f==="all"||(f==="idn"?t.c==="ID":t.k===f)).sort((a,b)=>new Date(a.d)-new Date(b.d));
  document.getElementById("list").innerHTML=rows.map(t=>{
