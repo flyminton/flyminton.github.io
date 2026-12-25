@@ -867,7 +867,7 @@ function buildP(){
  }
 }
 function sw(id){
- document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id);
+ document.querySelectorAll(".secwrap").forEach(s=>s.hidden = s.id !== "sec-"+id.toLowerCase());
  document.querySelectorAll(".dd-item").forEach(i=>i.classList.toggle("on", i.dataset.d===id));
 }
 document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
@@ -875,5 +875,5 @@ buildP();
 sw("MS");
 document.getElementById("pcur").textContent="MS "+LBL.MS;
 </script>
-<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:24 WIB</div>
+<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:26 WIB</div>
 </div></body></html>
