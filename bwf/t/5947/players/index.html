@@ -5,11 +5,17 @@
 body{font-family:'DM Sans',system-ui,sans-serif;background:#121212;color:#fff;margin:0;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px}
 a.back{display:inline-block;background:#1f1f1f;color:#fff;border:1px solid #4d4d4d;border-radius:500px;padding:9px 18px;font-weight:700;font-size:13px;text-decoration:none;margin-bottom:20px}
-.ptabs{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.ptab{border:1px solid #4d4d4d;border-radius:9999px;padding:7px 16px;font-weight:700;font-size:13px;background:#1f1f1f;color:#b3b3b3;font-family:inherit;cursor:pointer}
-.ptab small{font-weight:500;color:#b3b3b3}
-.ptab.on{background:#1ed760;color:#000;border-color:#1ed760}
-.ptab.on small{color:#000}
+.dd{position:relative;margin:0 0 16px;width:fit-content;max-width:100%}
+.dd-btn{display:flex;align-items:center;gap:12px;background:#1f1f1f;color:#fff;border:1px solid #4d4d4d;border-radius:10px;padding:11px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;min-width:200px;justify-content:space-between}
+.dd-btn .arw{color:#b3b3b3;font-size:11px}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;background:#26262b;border:1px solid #4d4d4d;border-radius:12px;min-width:280px;display:none;z-index:40;box-shadow:rgba(0,0,0,.5) 0 8px 24px;overflow:hidden}
+.dd.open .dd-menu{display:block}
+.dd-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 18px;font:500 15px 'DM Sans',sans-serif;color:#fff;cursor:pointer;border-top:1px solid #3a3a3e}
+.dd-item:first-child{border-top:none}
+.dd-item:hover{background:#2f2f34}
+.dd-item .radio{width:18px;height:18px;border:2px solid #b3b3b3;border-radius:50%;flex-shrink:0}
+.dd-item.on{color:#1ed760}
+.dd-item.on .radio{border-color:#1ed760;background:radial-gradient(circle,#1ed760 38%,transparent 44%)}
 .prow{display:flex;align-items:center;gap:12px;background:#181818;border-radius:8px;padding:12px 14px;margin-bottom:8px;transition:background .2s}
 .prow:hover{background:#1f1f1f}
 .prank{font-weight:700;font-size:1.05rem;min-width:28px;color:#1ed760}
@@ -30,7 +36,7 @@ h2.sec{font-size:.95rem;margin:6px 0 10px;color:#fff;font-weight:700}
 <div class="dd-menu" id="pmenu"></div>
 </div>
 <script>
-const LBL={"MS":"MS Tunggal Putra","WS":"WS Tunggal Putri","MD":"MD Ganda Putra","WD":"WD Ganda Putri","XD":"XD Ganda Campuran"};
+const LBL={"MS":"Tunggal Putra","WS":"Tunggal Putri","MD":"Ganda Putra","WD":"Ganda Putri","XD":"Ganda Campuran"};
 function buildP(){
  const menu=document.getElementById("pmenu"); menu.innerHTML="";
  for(const d of ["MS","WS","MD","WD","XD"]){
@@ -868,5 +874,5 @@ document.getElementById("pcur").textContent="MS "+LBL.MS;
 <div class="pmain"><img class="pflag" src="https://img.bwfbadminton.com/image/upload/t_flags_small/v2/assets/flag-circle-svg-custom/IND.png" alt="IND"><div class="pnm">Aaryan Sapiah / Amrutha Pramuthesh</div></div>
 <div class="pctry">IND</div>
 <div class="pnum"><div><b>6220</b><small>points</small></div></div></div></div>
-<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:06 WIB</div>
+<div class="foot">Sumber: data entries resmi BWF · Diambil 25 Dec 2026 22:10 WIB</div>
 </div></body></html>

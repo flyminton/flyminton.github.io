@@ -32,7 +32,7 @@ h2.sec{font-size:.95rem;margin:6px 0 10px;color:#fff;font-weight:700}
 <div class="dd-menu" id="dmenu"></div>
 </div>
 <div class="content" id="content"></div>
-<div class="foot">Data draw resmi BWF · Diambil 25 Dec 2026 22:00 WIB · Draw baru dipublish ±1 minggu sebelum turnamen dimulai</div>
+<div class="foot">Data draw resmi BWF · Diambil 25 Dec 2026 22:10 WIB · Draw baru dipublish ±1 minggu sebelum turnamen dimulai</div>
 </div>
 <script>
 const DATA={"MS": "", "WS": "", "MD": "", "WD": "", "XD": ""};
@@ -44,7 +44,7 @@ function sw(id){{
  c.innerHTML = h && h.trim() ? h : '<div class="empty">Draw untuk sektor ini belum dipublikasikan BWF. Bracket biasanya muncul ±1 minggu sebelum hari pertama turnamen; halaman ini akan terisi saat data tersedia.</div>';
 }}
 function buildTabs(){
- const menu=document.getElementById("dmenu");
+ const menu=document.getElementById("dmenu"); menu.innerHTML="";
  ["MS","WS","MD","WD","XD"].forEach(d=>{
   const it=document.createElement("div");
   it.className="dd-item"; it.dataset.d=d;
