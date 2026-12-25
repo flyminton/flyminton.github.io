@@ -22,10 +22,13 @@ a.back{display:inline-flex;align-items:center;gap:8px;background:#1f1f1f;color:#
 table{width:100%;border-collapse:collapse;background:#181818;border-radius:8px;overflow:hidden;margin-bottom:12px;table-layout:fixed}
 th{background:#000;color:#b3b3b3;font-size:.7rem;text-transform:uppercase;letter-spacing:1.4px;padding:9px 10px;font-weight:700;text-align:left}
 td{padding:10px 8px;border-top:1px solid #242424;font-size:.85rem;font-weight:500;color:#fff}
-td.rank{color:#1ed760;font-weight:700;width:40px}
+td.rank{color:#1ed760;font-weight:700;width:34px}
+td.flag{font-size:1.05rem;text-align:center;padding:10px 0}
+th:nth-child(1){width:34px}
+th:nth-child(2){width:30px}
+th:nth-child(4){width:86px}
 td.pts{text-align:right;font-variant-numeric:tabular-nums;color:#b3b3b3}
-td:nth-child(3){width:86px}
-td:nth-child(2){word-break:break-word}
+td:nth-child(3){word-break:break-word}
 .cc{color:#b3b3b3;font-size:.78rem;white-space:nowrap}
 tr.prow2{cursor:pointer}
 tr.prow2:hover{background:#1f1f1f}
@@ -73,8 +76,8 @@ function buildR(){
 function ccTxt(cc){const c=CC[cc];return c?c[0]+" "+c[1]:cc}
 function render(){
  const rows=D.data[cur]||[];
- document.getElementById("rcontent").innerHTML='<table><tr><th>#</th><th>Pemain</th><th style="text-align:right">Poin</th></tr>'+
-  rows.map(r=>'<tr class="prow2" onclick="openDet(\''+r.players.map(p=>p.pid||"").join(",")+'\',\''+cur+'\')"><td class="rank">'+r.rank+'</td><td>'+r.players.map(p=>p.name+' <span class="cc">'+ccTxt(p.cc)+'</span>').join(' / ')+'</td><td class="pts">'+r.points+'</td></tr>').join("")+'</table>';
+ document.getElementById("rcontent").innerHTML='<table><tr><th>#</th><th style="width:26px"></th><th>Pemain</th><th style="text-align:right">Poin</th></tr>'+
+  rows.map(r=>'<tr class="prow2" onclick="openDet(\''+r.players.map(p=>p.pid||"").join(",")+'\',\''+cur+'\')"><td class="rank">'+r.rank+'</td><td class="flag">'+r.players.map(p=>(CC[p.cc]||[""])[0]).join("")+'</td><td>'+r.players.map(p=>p.name+' <span class="cc">'+ccTxt(p.cc)+'</span>').join(' / ')+'</td><td class="pts">'+r.points+'</td></tr>').join("")+'</table>';
 }
 async function openDet(pids, cat){
  const pid=(pids||"").split(",").filter(x=>x)[0];
