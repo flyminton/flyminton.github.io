@@ -38,13 +38,13 @@ main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
 .dd-item.on .radio{border-color:var(--green);background:radial-gradient(circle,#1ed760 38%,transparent 44%)}
 /* grid kartu ala album */
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.tcard{background:var(--card);border-radius:8px;padding:16px;cursor:pointer;transition:background .2s;position:relative}
+.tcard{background:var(--card);border-radius:8px;padding:16px;cursor:pointer;transition:background .2s;position:relative;display:flex;flex-direction:column}
 .tcard:hover{background:var(--card2)}
-.tcard img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:6px;background:#fff;padding:16px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
-.tcard .fl{width:100%;aspect-ratio:1;border-radius:6px;background:#242424;display:flex;align-items:center;justify-content:center;font-size:56px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
+.tcard img{width:100%;height:190px;object-fit:contain;border-radius:6px;background:#fff;padding:16px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
+.tcard .fl{width:100%;height:190px;border-radius:6px;background:#242424;display:flex;align-items:center;justify-content:center;font-size:56px;box-shadow:rgba(0,0,0,.5) 0 8px 24px;margin-bottom:14px}
 .tn{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tm{font-size:12px;color:var(--sil);margin-top:2px}
-.trow2{display:flex;align-items:center;gap:6px;margin-top:8px}
+.trow2{display:flex;align-items:center;gap:6px;margin-top:8px;margin-top:auto}
 .lv{background:#242424;color:var(--sil);border-radius:2px;padding:2px 8px;font:600 10.5px 'DM Sans',sans-serif;white-space:nowrap}
 .lv.live{background:#0000;color:var(--green)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0}
