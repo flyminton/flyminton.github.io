@@ -16,7 +16,7 @@ header{position:sticky;top:0;background:#121212ee;backdrop-filter:blur(10px);z-i
 .langbtn:hover{border-color:#fff}
 main{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
 /* next card */
-.next{background:linear-gradient(135deg,#1f1f1f,#181818);border-radius:8px;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:rgba(0,0,0,.3) 0 8px 8px}
+.next{background:linear-gradient(135deg,#1f1f1f,#181818);border-radius:8px;padding:20px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;box-shadow:rgba(0,0,0,.3) 0 8px 8px;cursor:pointer}
 .next img{width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff;padding:6px}
 .next .lbl{font:700 10px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}
 .next .nn{font-size:20px;font-weight:700;margin:2px 0}
@@ -102,7 +102,7 @@ footer{border-top:1px solid #242424;padding:20px 24px;max-width:1080px;margin:0 
 <body>
 <header><div class="nav"><img class="logo" src="assets/logo.png?v=2" alt="Flyminton" style="height:38px;width:auto;object-fit:contain;border-radius:8px"><button class="langbtn" id="lang" onclick="tog()">EN</button></div></header>
 <main>
-<div class="next" id="next"></div>
+<div class="next" id="next" onclick="openSheet(window.__nx)"></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
 <div class="dd" id="fdd" style="margin:0">
 <button class="dd-btn" id="fbtn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="fcur">Semua</span><span class="arw">▼</span></button>
@@ -148,6 +148,7 @@ function applyLang(){
  document.getElementById("foot").textContent=tt("foot");
  const sorted=[...TOURNAMENTS].sort((a,b)=>new Date(a.d)-new Date(b.d));
  const nx=sorted.find(t=>daysTo(t)>=0)||sorted[0];
+ window.__nx=TOURNAMENTS.indexOf(nx);
  const dd=daysTo(nx);
  document.getElementById("next").innerHTML=`${media(nx)}<div><div class="lbl">${tt("next")}</div><div class="nn">${esc(nx.n)}</div><div class="nd">${nx.d} 2027 · ${nx.city}${nx.c?" · "+T[lang].names[nx.c]:""}</div></div><div class="cd"><b>${dd>0?dd:"●"}</b><small>${dd>0?tt("in_days")+" "+dd+" "+tt("days"):""}</small></div>`;
  const keys=["all","idn",...levels];
