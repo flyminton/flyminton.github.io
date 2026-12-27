@@ -75,7 +75,7 @@ function buildR(){
  }
 }
 function ccIso(cc){const e=(CC[cc]||[])[0]||"";const rs=[...e].map(ch=>ch.codePointAt(0));if(rs[0]===0x1F3F4)return "gb-eng";if(rs.length<2||rs[0]<0x1F1E6)return null;return String.fromCharCode(rs[0]-0x1F1E6+97)+String.fromCharCode(rs[1]-0x1F1E6+97)}
-function ccFlag(cc){if(cc==="TPE")return `<img class="flg" style="object-fit:contain" src="tpe.png" alt="TPE">`;const f=ccIso(cc);return f?`<img class="flg" src="https://flagcdn.com/w40/${f}.png" alt="${cc}">`:""}
+function ccFlag(cc){if(cc==="TPE")return `<img class="flg" style="object-fit:contain" src="tpe.png" alt="TPE">`;if(cc==="ESA")return `<img class="flg" src="sv.png" alt="ESA">`;if(cc==="AZE")return `<img class="flg" src="az.png" alt="AZE">`;const f=ccIso(cc);return f?`<img class="flg" src="https://flagcdn.com/w40/${f}.png" alt="${cc}">`:""}
 function ccTxt(cc){const c=CC[cc];return c?ccFlag(cc)+" "+c[1]:cc}
 function ccName(cc){const c=CC[cc];return c?c[1]:cc}
 function render(){
