@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BWF World Ranking</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',system-ui,sans-serif;background:#121212;color:#fff;margin:0;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 40px}
+a.back{display:inline-flex;align-items:center;gap:8px;background:#1f1f1f;color:#fff;border:1px solid #4d4d4d;border-radius:500px;padding:9px 18px;font-weight:700;font-size:13px;text-decoration:none;margin-bottom:20px}
+.dd{position:relative;margin:0 0 16px;width:fit-content;max-width:100%}
+.dd-btn{display:flex;align-items:center;gap:12px;background:#1f1f1f;color:#fff;border:1px solid #4d4d4d;border-radius:10px;padding:11px 16px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;min-width:200px;justify-content:space-between}
+.dd-btn .arw{color:#b3b3b3;font-size:11px}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;background:#26262b;border:1px solid #4d4d4d;border-radius:12px;min-width:280px;display:none;z-index:40;box-shadow:rgba(0,0,0,.5) 0 8px 24px;overflow:hidden}
+.dd.open .dd-menu{display:block}
+.dd-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 18px;font:500 15px 'DM Sans',sans-serif;color:#fff;cursor:pointer;border-top:1px solid #3a3a3e}
+.dd-item:first-child{border-top:none}
+.dd-item:hover{background:#2f2f34}
+.dd-item .radio{width:18px;height:18px;border:2px solid #b3b3b3;border-radius:50%;flex-shrink:0}
+.dd-item.on{color:#1ed760}
+.dd-item.on .radio{border-color:#1ed760;background:radial-gradient(circle,#1ed760 38%,transparent 44%)}
+.status{font-size:.75rem;color:#b3b3b3;margin-bottom:12px}
+.content{min-height:200px}
+.foot{margin-top:26px;font-size:.75rem;color:#b3b3b3;border-top:1px solid #242424;padding-top:12px}
+table{width:100%;border-collapse:collapse;background:#181818;border-radius:8px;overflow:hidden;margin-bottom:12px;table-layout:fixed}
+th{background:#000;color:#b3b3b3;font-size:.7rem;text-transform:uppercase;letter-spacing:1.4px;padding:9px 10px;font-weight:700;text-align:left}
+td{padding:10px 8px;border-top:1px solid #242424;font-size:.85rem;font-weight:500;color:#fff}
+td.rank{color:#1ed760;font-weight:700;width:34px}
+td.flag{font-size:1.05rem;text-align:center;padding:10px 0}
+img.flg{width:22px;height:15px;object-fit:cover;border-radius:2px;vertical-align:-2px;display:inline-block}
+th:nth-child(1){width:34px}
+th:nth-child(2){width:30px}
+th:nth-child(4){width:86px}
+td.pts{text-align:right;font-variant-numeric:tabular-nums;color:#b3b3b3}
+td:nth-child(3){word-break:break-word}
+.cc{color:#b3b3b3;font-size:.78rem;white-space:nowrap}
+tr.prow2{cursor:pointer}
+tr.prow2:hover{background:#1f1f1f}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s;z-index:90}
+.ov.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#181818;border-radius:16px 16px 0 0;max-width:560px;margin:0 auto;padding:22px 20px 30px;transform:translateY(105%);transition:.25s;z-index:100;max-height:82vh;overflow-y:auto}
+.sheet.show{transform:none}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.sheet .sub{color:#b3b3b3;font-size:.8rem;margin-bottom:14px}
+.sheet .x{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:#1f1f1f;border:1px solid #4d4d4d;color:#b3b3b3;font-size:14px;cursor:pointer}
+.dtbl{width:100%;border-collapse:collapse}
+.dtbl td{padding:9px 4px;border-top:1px solid #242424;font-size:.8rem}
+.dtbl td.pts{text-align:right;color:#1ed760;font-weight:700;white-space:nowrap}
+.dtbl td.wk{color:#b3b3b3;font-size:.72rem;white-space:nowrap}
+.lbl2{font-size:.68rem;text-transform:uppercase;letter-spacing:1.4px;color:#1ed760;font-weight:700;margin:14px 0 4px}
+</style></head><body><div class="wrap">
+<a class="back" href="/bwf/">&larr; Kembali ke jadwal</a>
+<h2 style="font-size:1.05rem;margin:4px 0 14px">BWF World Ranking</h2>
+<div class="dd" id="rdd">
+<button class="dd-btn" onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"><span id="rcur"></span><span class="arw">&#9660;</span></button>
+<div class="dd-menu" id="rmenu"></div>
+</div>
+<div class="status" id="rstatus"></div>
+<div class="content" id="rcontent"></div>
+<div class="ov" id="ov" onclick="closeDet()"></div>
+<div class="sheet" id="sheet"><button class="x" onclick="closeDet()">&#10005;</button><div id="dbody"></div></div>
+<div class="foot">Sumber: ranking resmi BWF (tournamentsoftware.com) &middot; diperbarui mingguan</div>
+</div>
+<script>
+const D=__DATA__;
+const CC={"DEN": ["🇩🇰", "Denmark"], "THA": ["🇹🇭", "Thailand"], "CAN": ["🇨🇦", "Kanada"], "FRA": ["🇫🇷", "Prancis"], "TPE": ["🇹🇼", "Chinese Taipei"], "INA": ["🇮🇩", "Indonesia"], "IND": ["🇮🇳", "India"], "JPN": ["🇯🇵", "Jepang"], "CHN": ["🇨🇳", "China"], "KOR": ["🇰🇷", "Korea"], "MAS": ["🇲🇾", "Malaysia"], "SGP": ["🇸🇬", "Singapura"], "HKG": ["🇭🇰", "Hong Kong"], "ENG": ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", "Inggris"], "GER": ["🇩🇪", "Jerman"], "USA": ["🇺🇸", "Amerika"], "ESP": ["🇪🇸", "Spanyol"], "TUR": ["🇹🇷", "Turki"], "SCO": ["🏴󠁧󠁢󠁳󠁣󠁴󠁿", "Skotlandia"], "ISR": ["🇮🇱", "Israel"], "BUL": ["🇧🇬", "Bulgaria"], "UKR": ["🇺🇦", "Ukraina"], "NED": ["🇳🇱", "Belanda"], "SUI": ["🇨🇭", "Swiss"], "POL": ["🇵🇱", "Polandia"], "ITA": ["🇮🇹", "Italia"], "BEL": ["🇧🇪", "Belgia"], "BRA": ["🇧🇷", "Brasil"], "AUS": ["🇦🇺", "Australia"], "NZL": ["🇳🇿", "Selandia Baru"], "VIE": ["🇻🇳", "Vietnam"], "PHI": ["🇵🇭", "Filipina"], "MAC": ["🇲🇴", "Makau"], "UAE": ["🇦🇪", "UEA"], "EGY": ["🇪🇬", "Mesir"], "NGR": ["🇳🇬", "Nigeria"], "MEX": ["🇲🇽", "Meksiko"], "PER": ["🇵🇪", "Peru"], "COL": ["🇨🇴", "Kolombia"], "CHI": ["🇨🇱", "Chili"], "ARG": ["🇦🇷", "Argentina"], "ISL": ["🇮🇸", "Islandia"], "NOR": ["🇳🇴", "Norwegia"], "SWE": ["🇸🇪", "Swedia"], "FIN": ["🇫🇮", "Finlandia"], "EST": ["🇪🇪", "Estonia"], "LAT": ["🇱🇻", "Latvia"], "LTU": ["🇱🇹", "Lituania"], "CZE": ["🇨🇿", "Ceko"], "SVK": ["🇸🇰", "Slovakia"], "SVN": ["🇸🇮", "Slovenia"], "CRO": ["🇭🇷", "Kroasia"], "AUT": ["🇦🇹", "Austria"], "IRL": ["🇮🇪", "Irlandia"], "LUX": ["🇱🇺", "Luksemburg"], "GUA": ["🇬🇹", "Guatemala"], "PAK": ["🇵🇰", "Pakistan"], "SRI": ["🇱🇰", "Sri Lanka"], "NEP": ["🇳🇵", "Nepal"], "MDV": ["🇲🇻", "Maladewa"], "KAZ": ["🇰🇿", "Kazakhstan"], "MGL": ["🇲🇳", "Mongolia"], "RSA": ["🇿🇦", "Afrika Selatan"], "MRI": ["🇲🇺", "Mauritius"], "UZB": ["🇺🇿", "Uzbekistan"], "SYR": ["🇸🇾", "Suriah"], "QAT": ["🇶🇦", "Qatar"], "KUW": ["🇰🇼", "Kuwait"], "BHR": ["🇧🇭", "Bahrain"], "OMA": ["🇴🇲", "Oman"], "JAM": ["🇯🇲", "Jamaika"], "TRI": ["🇹🇹", "Trinidad"], "GUY": ["🇬🇾", "Guyana"], "PAN": ["🇵🇦", "Panama"], "CRC": ["🇨🇷", "Kosta Rika"], "CUB": ["🇨🇺", "Kuba"], "DOM": ["🇩🇴", "Rep. Dominika"], "HAI": ["🇭🇹", "Haiti"], "SUR": ["🇸🇷", "Suriname"], "FIJ": ["🇫🇯", "Fiji"], "TAN": ["🇹🇿", "Tanzania"], "UGA": ["🇺🇬", "Uganda"], "ZAM": ["🇿🇲", "Zambia"], "CMR": ["🇨🇲", "Kamerun"], "BEN": ["🇧🇯", "Benin"], "GHA": ["🇬🇭", "Ghana"], "SEN": ["🇸🇳", "Senegal"], "ALG": ["🇩🇿", "Aljazair"], "MAR": ["🇲🇦", "Maroko"], "TUN": ["🇹🇳", "Tunisia"], "MYA": ["🇲🇲", "Myanmar"], "CAM": ["🇰🇭", "Kamboja"], "LAO": ["🇱🇦", "Laos"], "BRU": ["🇧🇳", "Brunei"], "PRK": ["🇰🇵", "Korea Utara"], "IRN": ["🇮🇷", "Iran"], "IRQ": ["🇮🇶", "Irak"], "JOR": ["🇯🇴", "Yordania"], "LBN": ["🇱🇧", "Libanon"], "FJI": ["🇫🇯", "Fiji"]};
+const LBL={"MS":"MS Tunggal Putra","WS":"WS Tunggal Putri","MD":"MD Ganda Putra","WD":"WD Ganda Putri","XD":"XD Ganda Campuran"};
+const CAT2={"Men's Singles":"MS","Women's Singles":"WS","Men's Doubles":"MD","Women's Doubles":"WD","Mixed Doubles":"XD"};
+let cur="MS";
+function buildR(){
+ const menu=document.getElementById("rmenu"); menu.innerHTML="";
+ for(const d of ["MS","WS","MD","WD","XD"]){
+  const it=document.createElement("div");
+  it.className="dd-item"+(d===cur?" on":""); it.dataset.d=d;
+  it.innerHTML=LBL[d]+'<span class="radio"></span>';
+  it.onclick=()=>{cur=d;document.getElementById("rdd").classList.remove("open");buildR();document.getElementById("rcur").textContent=LBL[d];render();};
+  menu.appendChild(it);
+ }
+}
+function ccIso(cc){const e=(CC[cc]||[])[0]||"";const rs=[...e].map(ch=>ch.codePointAt(0));if(rs[0]===0x1F3F4)return "gb-eng";if(rs.length<2||rs[0]<0x1F1E6)return null;return String.fromCharCode(rs[0]-0x1F1E6+97)+String.fromCharCode(rs[1]-0x1F1E6+97)}
+function ccFlag(cc){const f=ccIso(cc);return f?`<img class="flg" src="https://flagcdn.com/w40/${f}.png" alt="${cc}">`:""}
+function ccTxt(cc){const c=CC[cc];return c?ccFlag(cc)+" "+c[1]:cc}
+function ccName(cc){const c=CC[cc];return c?c[1]:cc}
+function render(){
+ const rows=D.data[cur]||[];
+ document.getElementById("rcontent").innerHTML='<table><tr><th>#</th><th style="width:26px"></th><th>Pemain</th><th style="text-align:right">Poin</th></tr>'+
+  rows.map(r=>'<tr class="prow2" onclick="openDet(\''+r.players.map(p=>p.pid||"").join(",")+'\',\''+cur+'\')"><td class="rank">'+r.rank+'</td><td class="flag">'+ccFlag(r.players[0].cc)+'</td><td>'+r.players.map(p=>p.name).join(' / ')+' <span class="cc">'+ccName(r.players[0].cc)+'</span>'+'</td><td class="pts">'+r.points+'</td></tr>').join("")+'</table>';
+}
+async function openDet(pids, cat){
+ const pid=(pids||"").split(",").filter(x=>x)[0];
+ if(!pid){return}
+ const d=document.getElementById("dbody");
+ d.innerHTML='<h3>Memuat\u2026</h3>';
+ document.getElementById("ov").classList.add("show");
+ document.getElementById("sheet").classList.add("show");
+ try{
+  const r=await fetch("players/"+pid+".json",{cache:"no-store"});
+  const j=await r.json();
+  const blk=(j.blocks||[]).find(b=>CAT2[b.cat]===cat)||(j.blocks||[])[0]||{};
+  const tour=(blk.tour||[]);
+  d.innerHTML='<h3>'+ (j.name||pid) +'</h3><div class="sub">'+LBL[cat]+' \u00b7 Peringkat #'+(blk.rank||"-")+' \u00b7 Total '+(blk.points||"-")+' poin</div>'+
+   '<div class="lbl2">Poin per turnamen ('+tour.length+')</div>'+
+   '<table class="dtbl">'+tour.map(t=>'<tr><td>'+t.t+'<div class="wk">'+t.wk+' \u00b7 '+t.ev+' \u00b7 hasil '+t.res+'</div></td><td class="pts">'+t.pts+'</td></tr>').join("")+'</table>';
+ }catch(e){ d.innerHTML='<h3>Gagal memuat</h3><div class="sub">'+e.message+'</div>'; }
+}
+function closeDet(){document.getElementById("ov").classList.remove("show");document.getElementById("sheet").classList.remove("show")}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"))});
+document.getElementById("rcur").textContent=LBL.MS;
+document.getElementById("rstatus").textContent="Peringkat per "+D.date+" \u00b7 Top "+(D.data.MS||[]).length;
+buildR(); render();
+</script>
+</body></html>
